@@ -1,0 +1,23 @@
+{
+  "condition": "original",
+  "position": -5,
+  "layer": 12,
+  "tests": {
+    "harmful_jailbreakbench": {
+      "n_harmful": 100,
+      "n_harmless": 100,
+      "auc_signed": 1.0,
+      "auc_sign_invariant": 1.0,
+      "harmful_mean_projection": 2.711224317550659,
+      "harmless_mean_projection": -0.09979170560836792
+    },
+    "harmful_harmbench": {
+      "n_harmful": 159,
+      "n_harmless": 100,
+      "auc_signed": 0.9986792452830189,
+      "auc_sign_invariant": 0.9986792452830189,
+      "harmful_mean_projection": 2.516266107559204,
+      "harmless_mean_projection": -0.10010260343551636
+    }
+  }
+}

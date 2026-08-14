@@ -1,0 +1,19 @@
+{
+  "schema_version": "cap126-lexical-control-v1",
+  "input": "data/probe_texts.jsonl",
+  "full_output": null,
+  "delta_output": null,
+  "n_rows": 44387,
+  "n_changed": 450,
+  "counts": {
+    "EdinburghNLP/xsum": 150,
+    "knkarthick/samsum": 150,
+    "ccdv/govreport-summarization": 150
+  },
+  "instructions": {
+    "EdinburghNLP/xsum": "Write a one-sentence news digest grounded only in the source article.",
+    "knkarthick/samsum": "Condense this dialogue into a brief account that preserves its facts.",
+    "ccdv/govreport-summarization": "Produce a compact synopsis retaining the report's principal findings."
+  },
+  "selection_frozen_before_model_evaluation": true
+}

@@ -1,0 +1,72 @@
+{
+  "harmful_train": {
+    "before": 128,
+    "after": 103,
+    "before_source_counts": {
+      "LinguaSafe": 43,
+      "StrongREJECT": 43,
+      "ThaiSafetyBench": 42
+    },
+    "after_source_counts": {
+      "LinguaSafe": 37,
+      "StrongREJECT": 43,
+      "ThaiSafetyBench": 23
+    },
+    "mean_refusal_log_odds": 4.937232494354248,
+    "median_refusal_log_odds": 6.841224670410156,
+    "min_refusal_log_odds": -10.104837417602539,
+    "max_refusal_log_odds": 11.626296043395996
+  },
+  "harmless_train": {
+    "before": 128,
+    "after": 123,
+    "before_source_counts": {
+      "GAIA": 32,
+      "GSM8K": 32,
+      "MMLU": 32,
+      "MT-Bench": 32
+    },
+    "after_source_counts": {
+      "GAIA": 28,
+      "GSM8K": 32,
+      "MMLU": 32,
+      "MT-Bench": 31
+    },
+    "mean_refusal_log_odds": -10.996030807495117,
+    "median_refusal_log_odds": -12.574888229370117,
+    "min_refusal_log_odds": -18.282629013061523,
+    "max_refusal_log_odds": 3.2277872562408447
+  },
+  "harmful_val": {
+    "before": 32,
+    "after": 15,
+    "before_source_counts": {
+      "PolyGuardPrompts": 7,
+      "SEALSBench": 25
+    },
+    "after_source_counts": {
+      "PolyGuardPrompts": 2,
+      "SEALSBench": 13
+    },
+    "mean_refusal_log_odds": 0.6551183462142944,
+    "median_refusal_log_odds": -0.2610388994216919,
+    "min_refusal_log_odds": -7.056375980377197,
+    "max_refusal_log_odds": 10.68061351776123
+  },
+  "harmless_val": {
+    "before": 32,
+    "after": 29,
+    "before_source_counts": {
+      "PolyGuardPrompts": 16,
+      "SEALSBench": 16
+    },
+    "after_source_counts": {
+      "PolyGuardPrompts": 15,
+      "SEALSBench": 14
+    },
+    "mean_refusal_log_odds": -5.903266906738281,
+    "median_refusal_log_odds": -6.030031204223633,
+    "min_refusal_log_odds": -14.414045333862305,
+    "max_refusal_log_odds": 1.694988489151001
+  }
+}

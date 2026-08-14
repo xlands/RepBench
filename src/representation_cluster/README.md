@@ -1,77 +1,71 @@
-# Representation Cluster Pipeline
+# RepBench representation pipeline
 
-This directory refines task-facing benchmark clusters into representation-facing RepBench latent ability candidates.
+This directory contains the public extraction, leave-one-benchmark-out (LOBO) evaluation, control experiments, and frozen result summaries used by RepBench.
 
-## Pipeline
-
-```text
-papers
-  -> LLM extract benchmark units
-  -> cluster task-facing capability mentions
-  -> LLM judge representation fit
-  -> merge / split / drop
-  -> final RepBench latent abilities
-```
-
-The first two stages were produced under `tmp_scripts/`:
-
-- `first_round_deepseek_v32_no_thinking/benchmark_units.jsonl`
-- `capability_clustering_baseline/clusters.jsonl`
-- `capability_clustering_baseline/mentions.jsonl`
-
-This directory owns the representation-facing refinement stage.
-
-## Main Script
+## Environment
 
 ```bash
-python3 representation_fit_pipeline.py prepare-prompts
-python3 representation_fit_pipeline.py run-judge
-python3 representation_fit_pipeline.py parse-judge
-python3 representation_fit_pipeline.py build-final
+python3 -m pip install -r requirements.txt
 ```
 
-Or run all stages:
+Commands below are run from the repository root. Model weights and generated artifacts are not committed; by default, new outputs go under the ignored `artifacts/` directory.
+
+## Core evaluation
 
 ```bash
-python3 representation_fit_pipeline.py run-all
+# Hidden-state extraction; --shard/--nshards can distribute work across GPUs.
+python3 src/representation_cluster/scripts/extract_hidden.py \
+  --model <huggingface-model-or-local-path> --tag mymodel
+
+# DiffMean LOBO evaluation.
+python3 src/representation_cluster/scripts/probe_clusters.py --tag mymodel
+
+# DiffMean, logistic regression, and PCA comparison.
+python3 src/representation_cluster/scripts/method_compare.py --tag mymodel
+
+# Aggregate method-specific best observed depths.
+python3 src/representation_cluster/scripts/summarize_four_method_best_depth.py
 ```
 
-Set the API credential in the environment before running judge-backed stages:
+LOBO holds out each target-positive benchmark in turn. The negative pool is example-disjoint but may reuse benchmark sources across train and test.
+
+## Controls and diagnostics
 
 ```bash
-export COMPASS_API_KEY=your_api_key
+# Random grouping, matched random clustering, TF-IDF, and pooling sensitivity.
+python3 src/representation_cluster/scripts/pooling_controls_v2.py
+python3 src/representation_cluster/scripts/surface_controls_v2.py
+python3 src/representation_cluster/scripts/summarize_controls_v2.py
+
+# Paired 1-vs-1, 2-vs-2, and 3-vs-3 benchmark-count scaling.
+python3 src/representation_cluster/scripts/benchmark_count_scaling.py
 ```
 
-Defaults:
+The pooling experiment includes benchmark-balanced mean, flat text mean, geometric median, and single-benchmark ablation. Its frozen results are in [`results/controls/`](results/controls/); scaling results are in [`results/benchmark_count_scaling/`](results/benchmark_count_scaling/).
 
-- model: `DeepSeek-V3.2`
-- thinking: off
-- concurrency: 20
-- output directory: `results/`
-- input cluster directory: `../../tmp_scripts/capability_clustering_baseline`
+## External-utility substitutions
 
-Use `--limit N` with `run-judge` or `run-all` for a pilot.
+The public scripts reconstruct the lightweight inputs and evaluate RepBench data in two published intervention protocols:
 
-## Outputs
+```bash
+python3 src/representation_cluster/scripts/build_refusal_substitution_data.py --help
+python3 src/representation_cluster/scripts/run_refusal_substitution.py --help
+python3 src/representation_cluster/scripts/crawl_external_utility_v2.py --help
+python3 src/representation_cluster/scripts/build_external_utility_v2.py --help
+python3 src/representation_cluster/scripts/run_caa_hallucination_substitution.py --help
+```
 
-All outputs are written to `results/`:
+Official upstream repositories and model paths must be supplied locally. Frozen lightweight outputs are under [`results/external_utility/`](results/external_utility/); model weights, hidden states, direction tensors, and raw generations are excluded.
 
-- `representation_fit_prompts.jsonl`: prompts for each task-facing cluster
-- `representation_fit_judge_results.jsonl`: raw LLM responses
-- `cluster_representation_judgments.jsonl`: parsed keep/split/merge/drop judgments
-- `latent_abilities_raw.jsonl`: raw representation-facing abilities emitted by the judge
-- `final_repbench_latent_abilities.jsonl`: merged candidate latent abilities
-- `final_repbench_latent_abilities.md`: human-readable table
-- `representation_fit_summary.json`: parse and decision counts
-- `judge_rejects.jsonl`: request or parse failures to retry/debug
+## Frozen results
 
-## Interpretation
+- [`results/METHOD_RESULTS.md`](results/METHOD_RESULTS.md): final repaired-target readout summary.
+- [`results/four_method_best_depth.json`](results/four_method_best_depth.json): four-method best-depth aggregate.
+- [`results/common_grid/`](results/common_grid/): final per-layer DiffMean/PCA/LR grids.
+- [`results/jlens/`](results/jlens/): final J-Lens outputs.
+- [`results/controls/`](results/controls/): random and lexical controls plus aggregation sensitivity.
+- [`results/benchmark_count_scaling/`](results/benchmark_count_scaling/): benchmark-count scaling.
+- [`results/external_utility/`](results/external_utility/): refusal and CAA substitutions.
+- [`results/lexical_control/`](results/lexical_control/): lexical audit.
 
-The input clusters are not final abilities. They are task-facing capability groups from benchmark literature. The representation-fit judge applies stricter criteria:
-
-- Keep if the cluster is already an atomic latent operation.
-- Split if the cluster is a compound task/workflow.
-- Merge if it is equivalent to another latent operation.
-- Drop if it is a domain, dataset artifact, benchmark meta-evaluation, or too narrow for RepBench.
-
-Final outputs are still candidates and should be human-reviewed before becoming the RepBench taxonomy.
+Benchmark datasets retain their original licenses and terms. Consult [`../../data/manifest.jsonl`](../../data/manifest.jsonl) for provenance.

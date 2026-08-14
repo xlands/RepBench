@@ -26,10 +26,24 @@ BATCH = 32
 FRACS = [0.25, 0.5, 0.75, 1.0]
 
 
+def load_model(model_path, load_kw):
+    """Load a causal or multimodal causal checkpoint."""
+    try:
+        return AutoModelForCausalLM.from_pretrained(model_path, **load_kw)
+    except ValueError:  # multimodal ForConditionalGeneration
+        from transformers import AutoModelForImageTextToText
+
+        return AutoModelForImageTextToText.from_pretrained(model_path, **load_kw)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--tag", required=True)
+    ap.add_argument("--probe-file", default="data/probe_texts.jsonl",
+                    help="JSONL probe records (default: probe_texts.jsonl)")
+    ap.add_argument("--out-root", default="artifacts/hidden",
+                    help="root directory for hidden-state shards")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--nshards", type=int, default=4)
     ap.add_argument("--missing", action="store_true",
@@ -43,10 +57,14 @@ def main():
     ap.add_argument("--batch", type=int, default=BATCH,
                     help="forward batch size (lower it for models whose eager "
                          "attention materializes B×H×T×T logits, e.g. DSv4 DSA)")
+    ap.add_argument("--max-texts", type=int,
+                    help="optional prefix length for a smoke test")
     args = ap.parse_args()
 
-    texts = [json.loads(l) for l in Path("probe_texts.jsonl").open()]
-    outdir = Path("hidden") / args.tag
+    texts = [json.loads(l) for l in Path(args.probe_file).open()]
+    if args.max_texts is not None:
+        texts = texts[:args.max_texts]
+    outdir = Path(args.out_root) / args.tag
     if args.missing:
         have = set()
         for uf in outdir.glob("uids_*.json"):
@@ -73,11 +91,7 @@ def main():
         load_kw["quantization_config"] = FineGrainedFP8Config(
             activation_scheme="dynamic", weight_block_size=(128, 128),
             scale_fmt="ue8m0", dequantize=True)
-    try:
-        model = AutoModelForCausalLM.from_pretrained(args.model, **load_kw)
-    except ValueError:  # multimodal ForConditionalGeneration (gemma4 etc.)
-        from transformers import AutoModelForImageTextToText
-        model = AutoModelForImageTextToText.from_pretrained(args.model, **load_kw)
+    model = load_model(args.model, load_kw)
     model.eval()
     cfg = getattr(model.config, "text_config", model.config)
     n_layers = cfg.num_hidden_layers

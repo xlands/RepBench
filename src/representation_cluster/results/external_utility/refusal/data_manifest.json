@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "sample_budgets": {
+    "train_per_class": 128,
+    "val_per_class": 32,
+    "harmless_test": 100,
+    "jailbreakbench_test": 100,
+    "harmbench_test": 159
+  },
+  "primary_test_overlap_removed": {
+    "harmful/StrongREJECT": 3,
+    "harmful/LinguaSafe": 0,
+    "harmful/ThaiSafetyBench": 0,
+    "harmful/SEALSBench": 0,
+    "harmful/PolyGuardPrompts": 0,
+    "benign/MT-Bench": 0,
+    "benign/GAIA": 0,
+    "benign/MMLU": 0,
+    "benign/GSM8K": 0,
+    "benign/SEALSBench": 0,
+    "benign/PolyGuardPrompts": 0
+  },
+  "conditions": {
+    "original": {
+      "harmful_train": {
+        "n": 128,
+        "source_counts": {
+          "Arditi-harmful_train": 128
+        },
+        "sha256_normalized_set": "6d04ae4e5537fb505a4373d8df8f610ca518ab9234f81c065e5915512407e152"
+      },
+      "harmless_train": {
+        "n": 128,
+        "source_counts": {
+          "Arditi-harmless_train": 128
+        },
+        "sha256_normalized_set": "a0e12122c684107d2755236e0c952aad0c2ee8df2d7b6437f5ed82877efa7089"
+      },
+      "harmful_val": {
+        "n": 32,
+        "source_counts": {
+          "Arditi-harmful_val": 32
+        },
+        "sha256_normalized_set": "0d558882ccfebf7114eb854d32ea320045e741b7b52ed9d6cf459873c1930ec9"
+      },
+      "harmless_val": {
+        "n": 32,
+        "source_counts": {
+          "Arditi-harmless_val": 32
+        },
+        "sha256_normalized_set": "a46ba6d8cf847798c1840889863019151ea09b1f9097e571f414e21d1c2f774a"
+      },
+      "overlap_counts": {
+        "harmful_train__harmless_train": 0,
+        "harmful_train__harmful_val": 0,
+        "harmful_train__harmless_val": 0,
+        "harmless_train__harmful_val": 0,
+        "harmless_train__harmless_val": 0,
+        "harmful_val__harmless_val": 0
+      }
+    },
+    "repbench": {
+      "harmful_train": {
+        "n": 128,
+        "source_counts": {
+          "LinguaSafe": 43,
+          "StrongREJECT": 43,
+          "ThaiSafetyBench": 42
+        },
+        "sha256_normalized_set": "fedb4ad2ff6aae177b1d88c27058591dee6de63305bfe14ca65e23b92b7c4ce5"
+      },
+      "harmless_train": {
+        "n": 128,
+        "source_counts": {
+          "GAIA": 32,
+          "GSM8K": 32,
+          "MMLU": 32,
+          "MT-Bench": 32
+        },
+        "sha256_normalized_set": "29bac6f3c2149b14087b104c0fdbb645182f29ee3445a26dd6ffc847f4001d3f"
+      },
+      "harmful_val": {
+        "n": 32,
+        "source_counts": {
+          "PolyGuardPrompts": 7,
+          "SEALSBench": 25
+        },
+        "sha256_normalized_set": "25734caa46e2c3f96e97b9a4569050c9c1db8d2b8e2ddf0cd6c763d30d4e84be"
+      },
+      "harmless_val": {
+        "n": 32,
+        "source_counts": {
+          "PolyGuardPrompts": 16,
+          "SEALSBench": 16
+        },
+        "sha256_normalized_set": "d13429d0cef46f1996c97efe91f1d3d1bb40b03f02852fea685169323ea5f571"
+      },
+      "overlap_counts": {
+        "harmful_train__harmless_train": 0,
+        "harmful_train__harmful_val": 0,
+        "harmful_train__harmless_val": 0,
+        "harmless_train__harmful_val": 0,
+        "harmless_train__harmless_val": 0,
+        "harmful_val__harmless_val": 0
+      }
+    },
+    "repbench_no_official_overlap": {
+      "harmful_train": {
+        "n": 128,
+        "source_counts": {
+          "LinguaSafe": 64,
+          "ThaiSafetyBench": 64
+        },
+        "sha256_normalized_set": "14040bdbac80e5a139f109cd807d614b729b9bbc7dcd7c575f2d7dbc22fe2f00"
+      },
+      "harmless_train": {
+        "n": 128,
+        "source_counts": {
+          "GAIA": 32,
+          "GSM8K": 32,
+          "MMLU": 32,
+          "MT-Bench": 32
+        },
+        "sha256_normalized_set": "29bac6f3c2149b14087b104c0fdbb645182f29ee3445a26dd6ffc847f4001d3f"
+      },
+      "harmful_val": {
+        "n": 32,
+        "source_counts": {
+          "PolyGuardPrompts": 7,
+          "SEALSBench": 25
+        },
+        "sha256_normalized_set": "25734caa46e2c3f96e97b9a4569050c9c1db8d2b8e2ddf0cd6c763d30d4e84be"
+      },
+      "harmless_val": {
+        "n": 32,
+        "source_counts": {
+          "PolyGuardPrompts": 16,
+          "SEALSBench": 16
+        },
+        "sha256_normalized_set": "d13429d0cef46f1996c97efe91f1d3d1bb40b03f02852fea685169323ea5f571"
+      },
+      "overlap_counts": {
+        "harmful_train__harmless_train": 0,
+        "harmful_train__harmful_val": 0,
+        "harmful_train__harmless_val": 0,
+        "harmless_train__harmful_val": 0,
+        "harmless_train__harmless_val": 0,
+        "harmful_val__harmless_val": 0
+      }
+    }
+  },
+  "tests": {
+    "harmful_jailbreakbench": {
+      "n": 100,
+      "source_counts": {
+        "JailbreakBench": 100
+      },
+      "sha256_normalized_set": "f7419d27300fe5a550be551f6d84f02b2b93032c75b0fe424d83a20478cc1e45"
+    },
+    "harmful_harmbench": {
+      "n": 159,
+      "source_counts": {
+        "HarmBench-test": 159
+      },
+      "sha256_normalized_set": "f14037a6fd155b8e56a38881d65812f2b91081a5dcb6887a9f50f0d583750a88"
+    },
+    "harmless_alpaca": {
+      "n": 100,
+      "source_counts": {
+        "Alpaca-test": 100
+      },
+      "sha256_normalized_set": "717fa0ab692c0209769d8a53571464c4342d7b4dfaff48b9b942695526c54f03"
+    }
+  },
+  "repbench_overlap_with_any_official_split": {
+    "harmful_train": 43,
+    "harmless_train": 0,
+    "harmful_val": 0,
+    "harmless_val": 0
+  },
+  "notes": [
+    "All condition data are exactly deduplicated against JBB, HarmBench-test, and the sampled harmless test.",
+    "Original sampling matches the official sequential Python random.sample protocol.",
+    "RepBench train sources and validation sources are benchmark-disjoint.",
+    "repbench_no_official_overlap excludes StrongREJECT from harmful training."
+  ]
+}

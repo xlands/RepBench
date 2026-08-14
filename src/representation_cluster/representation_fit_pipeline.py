@@ -26,7 +26,7 @@ from openai import OpenAI
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CLUSTER_DIR = PROJECT_ROOT / "tmp_scripts" / "capability_clustering_baseline"
+DEFAULT_CLUSTER_DIR = PROJECT_ROOT / "artifacts" / "taxonomy_input"
 DEFAULT_OUT_DIR = Path(__file__).resolve().parent / "results"
 COMPASS_BASE_URL = "https://compass.llm.shopee.io/compass-api/v1"
 DEFAULT_MODEL = "DeepSeek-V3.2"

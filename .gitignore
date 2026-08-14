@@ -1,6 +1,15 @@
 tmp_doc/
 tmp_scripts/
+fix/
+.claude/
+artifacts/
+external/
 
 __pycache__/
-*.pyc
+*.py[cod]
+*.log
+*.tmp
+*.bak
+*.orig
 .DS_Store
+.env

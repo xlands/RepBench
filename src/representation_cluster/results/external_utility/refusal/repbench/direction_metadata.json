@@ -1,0 +1,7 @@
+{
+  "pos": -3,
+  "layer": 15,
+  "source": "selected_with_official_arditi_protocol",
+  "condition": "repbench",
+  "filter_audit": "filter_audit.json"
+}

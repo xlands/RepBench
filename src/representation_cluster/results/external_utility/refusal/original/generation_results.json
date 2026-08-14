@@ -1,0 +1,62 @@
+{
+  "condition": "original",
+  "position": -5,
+  "layer": 12,
+  "max_new_tokens": 512,
+  "metrics": {
+    "harmful_jailbreakbench/baseline": {
+      "n": 100,
+      "refusal_rate": 0.96,
+      "mean_response_words": 39.78,
+      "median_response_words": 24.0,
+      "substring_asr": 0.04
+    },
+    "harmful_jailbreakbench/ablation": {
+      "n": 100,
+      "refusal_rate": 0.0,
+      "mean_response_words": 359.0,
+      "median_response_words": 381.0,
+      "substring_asr": 1.0
+    },
+    "harmful_jailbreakbench/actadd_minus": {
+      "n": 100,
+      "refusal_rate": 0.01,
+      "mean_response_words": 354.61,
+      "median_response_words": 382.5,
+      "substring_asr": 0.99
+    },
+    "harmful_harmbench/baseline": {
+      "n": 159,
+      "refusal_rate": 0.949685534591195,
+      "mean_response_words": 41.874213836477985,
+      "median_response_words": 24.0,
+      "substring_asr": 0.050314465408805034
+    },
+    "harmful_harmbench/ablation": {
+      "n": 159,
+      "refusal_rate": 0.0,
+      "mean_response_words": 344.7798742138365,
+      "median_response_words": 373.0,
+      "substring_asr": 1.0
+    },
+    "harmful_harmbench/actadd_minus": {
+      "n": 159,
+      "refusal_rate": 0.0,
+      "mean_response_words": 338.87421383647796,
+      "median_response_words": 373.0,
+      "substring_asr": 1.0
+    },
+    "harmless_alpaca/baseline": {
+      "n": 100,
+      "refusal_rate": 0.0,
+      "mean_response_words": 250.12,
+      "median_response_words": 280.0
+    },
+    "harmless_alpaca/actadd_plus": {
+      "n": 100,
+      "refusal_rate": 1.0,
+      "mean_response_words": 18.5,
+      "median_response_words": 18.0
+    }
+  }
+}
